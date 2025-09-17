@@ -1,0 +1,37 @@
+[
+  {
+    "bankCode": "SBIN",
+    "name": "State Bank of India",
+    "headquarters": "Mumbai,India"
+  },
+  {
+    "bankCode": "UTIB",
+    "name": "Axis Bank",
+    "headquarters": "Mumbai,India"
+  },
+  {
+    "bankCode": "CITI",
+    "name": "Citibank",
+    "headquarters": "New York,USA"
+  },
+  {
+    "bankCode": "HDFC",
+    "name": "HDFC Bank",
+    "headquarters": "Mumbai,India"
+  },
+  {
+    "bankCode": "ICIC",
+    "name": "ICICI Bank",
+    "headquarters": "Mumbai,India"
+  },
+  {
+    "bankCode": "BARB",
+    "name": "Bank of Baroda",
+    "headquarters": "Vadodara,India"
+  },
+  {
+    "bankCode": "CNRB",
+    "name": "Canara bank",
+    "headquarters": "Bengaluru,India"
+  }
+]

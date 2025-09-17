@@ -1,0 +1,205 @@
+[
+  {
+    "name": "SBI Savings Plus",
+    "description": "A flexible savings account with auto sweep-in feature.",
+    "bank": "SBIN",
+    "category": 1,
+    "interestRate": 3.5
+  },
+  {
+    "name": "Axis Secure FD",
+    "description": "Fixed deposit with high interest and tax-saving benefits.",
+    "bank": "UTIB",
+    "category": 2,
+    "interestRate": 6.2
+  },
+  {
+    "name": "CITI Rewards Credit Card",
+    "description": "Credit card with reward points and cashback benefits.",
+    "bank": "CITI",
+    "category": 3,
+    "interestRate": 14.5
+  },
+  {
+    "name": "HDFC Home Loan",
+    "description": "Affordable home loan with low interest rates.",
+    "bank": "HDFC",
+    "category": 4,
+    "interestRate": 8.0
+  },
+  {
+    "name": "ICICI Mutual Growth Fund",
+    "description": "Investment plan with high growth potential in mutual funds.",
+    "bank": "ICIC",
+    "category": 5,
+    "interestRate": 10.5
+  },
+  {
+    "name": "BOB Life Shield Insurance",
+    "description": "Comprehensive life insurance policy with flexible premiums.",
+    "bank": "BARB",
+    "category": 6,
+    "interestRate": 5.8
+  },
+  {
+    "name": "Canara Home Realty Plan",
+    "description": "Real estate investment support and loans.",
+    "bank": "CNRB",
+    "category": 7,
+    "interestRate": 7.5
+  },
+  {
+    "name": "Axis Gold Special",
+    "description": "Specialized banking service for high-net-worth individuals.",
+    "bank": "UTIB",
+    "category": 8,
+    "interestRate": 4.0
+  },
+  {
+    "name": "SBI Digital Savings",
+    "description": "A fully digital savings account with instant activation.",
+    "bank": "SBIN",
+    "category": 1,
+    "interestRate": 3.2
+  },
+  {
+    "name": "Axis Ultra FD",
+    "description": "A premium fixed deposit scheme with additional benefits.",
+    "bank": "UTIB",
+    "category": 2,
+    "interestRate": 6.5
+  },
+  {
+    "name": "CITI Cashback Card",
+    "description": "A credit card that provides cashback on transactions.",
+    "bank": "CITI",
+    "category": 3,
+    "interestRate": 13.8
+  },
+  {
+    "name": "HDFC Education Loan",
+    "description": "Low-interest loan for higher education in India & abroad.",
+    "bank": "HDFC",
+    "category": 4,
+    "interestRate": 7.2
+  },
+  {
+    "name": "ICICI Retirement Plan",
+    "description": "A long-term mutual fund plan for retirement security.",
+    "bank": "ICIC",
+    "category": 5,
+    "interestRate": 9.8
+  },
+  {
+    "name": "BOB Health Insurance",
+    "description": "A medical insurance policy with extensive coverage.",
+    "bank": "BARB",
+    "category": 6,
+    "interestRate": 5.5
+  },
+  {
+    "name": "Canara Land Loan",
+    "description": "Loan service for purchasing land for real estate projects.",
+    "bank": "CNRB",
+    "category": 7,
+    "interestRate": 7.8
+  },
+  {
+    "name": "SBI Premium Savings",
+    "description": "High-interest savings account for premium customers.",
+    "bank": "SBIN",
+    "category": 1,
+    "interestRate": 4.1
+  },
+  {
+    "name": "Axis Senior FD",
+    "description": "Fixed deposit plan with extra benefits for senior citizens.",
+    "bank": "UTIB",
+    "category": 2,
+    "interestRate": 6.9
+  },
+  {
+    "name": "CITI Platinum Card",
+    "description": "Exclusive privileges and high credit limits on transactions.",
+    "bank": "CITI",
+    "category": 3,
+    "interestRate": 15.2
+  },
+  {
+    "name": "HDFC Personal Loan",
+    "description": "Quick approval personal loan for various needs.",
+    "bank": "HDFC",
+    "category": 4,
+    "interestRate": 10.5
+  },
+  {
+    "name": "ICICI Wealth Builder Fund",
+    "description": "A mutual fund designed for long-term wealth creation.",
+    "bank": "ICIC",
+    "category": 5,
+    "interestRate": 9.1
+  },
+  {
+    "name": "BOB Family Insurance",
+    "description": "An all-in-one insurance policy for the entire family.",
+    "bank": "BARB",
+    "category": 6,
+    "interestRate": 6.0
+  },
+  {
+    "name": "Canara Housing Loan",
+    "description": "Loan for purchasing a house with flexible EMI options.",
+    "bank": "CNRB",
+    "category": 7,
+    "interestRate": 7.9
+  },
+  {
+    "name": "SBI Digital FD",
+    "description": "An online-only fixed deposit plan with higher returns.",
+    "bank": "SBIN",
+    "category": 2,
+    "interestRate": 6.1
+  },
+  {
+    "name": "Axis Corporate Credit Card",
+    "description": "Credit card with special privileges for corporate employees.",
+    "bank": "UTIB",
+    "category": 3,
+    "interestRate": 13.9
+  },
+  {
+    "name": "CITI Auto Loan",
+    "description": "Hassle-free vehicle loans with easy EMI options.",
+    "bank": "CITI",
+    "category": 4,
+    "interestRate": 8.5
+  },
+  {
+    "name": "HDFC Tax Saver Fund",
+    "description": "An ELSS mutual fund that helps save tax and grow wealth.",
+    "bank": "HDFC",
+    "category": 5,
+    "interestRate": 11.0
+  },
+  {
+    "name": "ICICI Term Life Insurance",
+    "description": "Life insurance plan offering high coverage at low cost.",
+    "bank": "ICIC",
+    "category": 6,
+    "interestRate": 5.3
+  },
+  {
+    "name": "BOB Construction Loan",
+    "description": "Loan for constructing commercial and residential buildings.",
+    "bank": "BARB",
+    "category": 7,
+    "interestRate": 8.2
+  },
+  {
+    "name": "Canara Gold Loan",
+    "description": "Instant gold loan with easy repayment options.",
+    "bank": "CNRB",
+    "category": 8,
+    "interestRate": 9.5
+  }
+]

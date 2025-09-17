@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Branch Review System</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            text-align: center;
+            font-weight: 300;
+        }
+
+        /* Login/Signup styles */
+        .auth-container {
+            max-width: 500px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .auth-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #f1f1f1;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+
+        .auth-tab.active {
+            background-color: white;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .auth-content {
+            display: none;
+        }
+
+        .auth-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .action-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        /* Branch review styles */
+        .branch-selector {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .branch-selector input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .branch-selector button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            margin-left: 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 16px;
+        }
+
+        .branch-selector button:hover {
+            background-color: #2980b9;
+        }
+
+        .branch-info {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .branch-info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .branch-info h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .branch-rating {
+            display: flex;
+            align-items: center;
+        }
+
+        .branch-rating .rating-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-right: 10px;
+            color: var(--secondary-color);
+        }
+
+        .branch-rating .stars {
+            color: var(--warning-color);
+            font-size: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #f1f1f1;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+
+        .tab.active {
+            background-color: white;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .review-form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .rating-select {
+            display: flex;
+            align-items: center;
+        }
+
+        .rating-select .rating-star {
+            font-size: 24px;
+            color: #ccc;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .rating-select .rating-star.active {
+            color: var(--warning-color);
+        }
+
+        .reviews-list {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .review-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: var(--dark-color);
+        }
+
+        .review-rating {
+            color: var(--warning-color);
+        }
+
+        .review-content {
+            margin-bottom: 10px;
+        }
+
+        .review-scheme {
+            color: var(--secondary-color);
+            font-style: italic;
+        }
+
+        .review-actions {
+            margin-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .review-actions button {
+            border: none;
+            background: none;
+            color: var(--secondary-color);
+            cursor: pointer;
+            margin-left: 15px;
+            font-size: 14px;
+        }
+
+        .review-actions button:hover {
+            text-decoration: underline;
+        }
+
+        .review-actions .delete {
+            color: var(--accent-color);
+        }
+
+        .schemes-filter {
+            margin-bottom: 20px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+            color: #777;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 5px;
+            background-color: var(--success-color);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background-color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .branch-selector {
+                flex-direction: column;
+            }
+
+            .branch-selector input {
+                margin-bottom: 10px;
+                width: 100%;
+            }
+
+            .branch-selector button {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .branch-info-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .branch-rating {
+                margin-top: 10px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .action-buttons button {
+                margin-left: 0;
+                margin-top: 10px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="container">
+        <h1>Bank Branch Review System</h1>
+        <button id="logoutBtn" class="btn-secondary" style="float: right; margin-right: 20px;">Logout</button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- Authentication Section -->
+    <div id="authSection">
+        <div class="auth-container">
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Login</div>
+                <div class="auth-tab" data-tab="signup">Sign Up</div>
+            </div>
+
+            <div class="auth-content active" id="loginTab">
+                <div class="form-group">
+                    <label for="customerId">Customer ID:</label>
+                    <input type="number" id="customerId" placeholder="Enter your customer ID">
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-primary" id="loginBtn">Login</button>
+                </div>
+            </div>
+
+            <div class="auth-content" id="signupTab">
+                <div class="form-group">
+                    <label for="signupName">Full Name:</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupAge">Age:</label>
+                    <input type="number" id="signupAge" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupGender">Gender:</label>
+                    <select id="signupGender" required>
+                        <option value="">Select Gender</option>
+                        <option value="MALE">Male</option>
+                        <option value="FEMALE">Female</option>
+                        <option value="OTHER">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email:</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupIncome">Income:</label>
+                    <input type="number" id="signupIncome" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupCreditScore">Credit Score:</label>
+                    <input type="number" id="signupCreditScore" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPhone">Phone:</label>
+                    <input type="tel" id="signupPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupAddress">Address:</label>
+                    <textarea id="signupAddress" required></textarea>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-secondary" id="resetSignup">Reset</button>
+                    <button class="btn-primary" id="signupBtn">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Branch Review Section (initially hidden) -->
+    <div id="branchReviewSection" class="hidden">
+        <div class="branch-selector">
+            <input type="text" id="ifscCode" placeholder="Enter IFSC Code (e.g., SBIN0001234)">
+            <button id="loadBranch">Load Branch</button>
+        </div>
+
+        <div id="branchInfo" class="branch-info">
+            <div class="branch-info-header">
+                <h2>Branch: <span id="branchIfsc"></span></h2>
+                <div class="branch-rating">
+                    <div class="rating-value">0.0</div>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <div class="tab active" data-tab="reviews">All Reviews</div>
+                <div class="tab" data-tab="addReview">Add Review</div>
+            </div>
+
+            <div class="tab-content active" id="reviewsTab">
+                <div class="schemes-filter">
+                    <label for="schemeFilter">Filter by Scheme:</label>
+                    <select id="schemeFilter">
+                        <option value="">All Reviews</option>
+                        <!-- Schemes will be loaded dynamically -->
+                    </select>
+                </div>
+
+                <div class="reviews-list" id="reviewsList">
+                    <div class="loading">Enter an IFSC code to load reviews...</div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="addReviewTab">
+                <div class="review-form">
+                    <div class="form-group">
+                        <label for="reviewSchemeId">Scheme (Optional):</label>
+                        <select id="reviewSchemeId">
+                            <option value="">None</option>
+                            <!-- Schemes will be loaded dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating:</label>
+                        <div class="rating-select" id="ratingSelect">
+                            <span class="rating-star" data-rating="1">★</span>
+                            <span class="rating-star" data-rating="2">★</span>
+                            <span class="rating-star" data-rating="3">★</span>
+                            <span class="rating-star" data-rating="4">★</span>
+                            <span class="rating-star" data-rating="5">★</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewFeedback">Feedback:</label>
+                        <textarea id="reviewFeedback" placeholder="Write your review..."></textarea>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-secondary" id="resetReviewForm">Reset</button>
+                        <button class="btn-primary" id="submitReview">Submit Review</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="notification" class="notification">Operation successful!</div>
+
+<script>
+    // Global state
+    const state = {
+        currentBranch: null,
+        currentCustomer: null,
+        editMode: false,
+        selectedRating: 0,
+        schemes: [], // We'll load this from the API
+        currentReview: null
+    };
+
+    // DOM Elements
+    const authSection = document.getElementById('authSection');
+    const branchReviewSection = document.getElementById('branchReviewSection');
+    const authTabs = document.querySelectorAll('.auth-tab');
+    const authContents = document.querySelectorAll('.auth-content');
+    const loginBtn = document.getElementById('loginBtn');
+    const signupBtn = document.getElementById('signupBtn');
+    const resetSignupBtn = document.getElementById('resetSignup');
+    const customerIdInput = document.getElementById('customerId');
+
+    // Signup form elements
+    const signupNameInput = document.getElementById('signupName');
+    const signupAgeInput = document.getElementById('signupAge');
+    const signupGenderInput = document.getElementById('signupGender');
+    const signupEmailInput = document.getElementById('signupEmail');
+    const signupIncomeInput = document.getElementById('signupIncome');
+    const signupCreditScoreInput = document.getElementById('signupCreditScore');
+    const signupPhoneInput = document.getElementById('signupPhone');
+    const signupAddressInput = document.getElementById('signupAddress');
+
+    // Branch review elements
+    const ifscInput = document.getElementById('ifscCode');
+    const loadBranchBtn = document.getElementById('loadBranch');
+    const branchInfo = document.getElementById('branchInfo');
+    const branchIfsc = document.getElementById('branchIfsc');
+    const tabs = document.querySelectorAll('.tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+    const reviewsList = document.getElementById('reviewsList');
+    const schemeFilter = document.getElementById('schemeFilter');
+    const schemeSelect = document.getElementById('reviewSchemeId');
+    const ratingSelect = document.getElementById('ratingSelect');
+    const ratingStars = document.querySelectorAll('.rating-star');
+    const feedbackInput = document.getElementById('reviewFeedback');
+    const submitReviewBtn = document.getElementById('submitReview');
+    const resetReviewFormBtn = document.getElementById('resetReviewForm');
+    const notification = document.getElementById('notification');
+
+    // API Functions
+    const API = {
+
+    async getAllCustomerReviews(customerId) {
+        try {
+            const response = await fetch(`/customers/${customerId}/reviews`);
+            if (!response.ok) throw new Error('Failed to fetch customer reviews');
+            return await response.json();
+        } catch (error) {
+            showNotification(error.message, true);
+            return [];
+        }
+    },
+        async getCustomer(id) {
+            try {
+                const response = await fetch(`/customers/${id}`);
+                if (!response.ok) throw new Error('Customer not found');
+                return await response.json();
+            } catch (error) {
+                showNotification(error.message, true);
+                return null;
+            }
+        },
+
+        async createCustomer(customer) {
+            try {
+                const response = await fetch('/customers', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(customer)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.message || 'Failed to create customer');
+                }
+
+                const data = await response.json();
+                showNotification('Customer created successfully!');
+                return data;
+            } catch (error) {
+                showNotification(error.message, true);
+                return null;
+            }
+        },
+
+        async getReviews(ifscCode) {
+            try {
+                const response = await fetch(`/branch/${ifscCode}/review`);
+                if (!response.ok) throw new Error('Failed to fetch reviews');
+                return await response.json();
+            } catch (error) {
+                showNotification(error.message, true);
+                return [];
+            }
+        },
+
+        async getSchemeReviews(schemeId) {
+            try {
+                const response = await fetch(`/branch/${state.currentBranch}/review/scheme/${schemeId}`);
+                if (!response.ok) throw new Error('Failed to fetch scheme reviews');
+                return await response.json();
+            } catch (error) {
+                showNotification(error.message, true);
+                return [];
+            }
+        },
+
+        async getAverageRating(ifscCode) {
+            try {
+                const response = await fetch(`/branch/${ifscCode}/review/average`);
+                if (!response.ok) throw new Error('Failed to fetch average rating');
+                const data = await response.json();
+                return data.average;
+            } catch (error) {
+                console.error(error);
+                return 0;
+            }
+        },
+
+        async createReview(review) {
+            try {
+                const response = await fetch(`/branch/${state.currentBranch}/review`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(review)
+                });
+
+                if (!response.ok) throw new Error('Failed to create review');
+                showNotification('Review created successfully!');
+                return true;
+            } catch (error) {
+                showNotification(error.message, true);
+                return false;
+            }
+        },
+
+        async updateReview(review) {
+            try {
+                const response = await fetch(`/branch/${state.currentBranch}/review`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(review)
+                });
+
+                if (!response.ok) throw new Error('Failed to update review');
+                showNotification('Review updated successfully!');
+                return true;
+            } catch (error) {
+                showNotification(error.message, true);
+                return false;
+            }
+        },
+
+        async deleteReview(customerId, schemeId = null) {
+            try {
+                let url = `/branch/${state.currentBranch}/review/${customerId}`;
+                if (schemeId) url += `?schemeId=${schemeId}`;
+
+                const response = await fetch(url, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) throw new Error('Failed to delete review');
+                showNotification('Review deleted successfully!');
+                return true;
+            } catch (error) {
+                showNotification(error.message, true);
+                return false;
+            }
+        },
+
+        async getSchemesByBank(bankCode) {
+            try {
+                const response = await fetch(`/schemes/bank/${bankCode}`);
+                if (!response.ok) throw new Error('Failed to fetch bank schemes');
+                return await response.json();
+            } catch (error) {
+                showNotification(error.message, true);
+                return [];
+            }
+        }
+    };
+
+    // UI Functions
+    function showNotification(message, isError = false) {
+        notification.textContent = message;
+        notification.className = isError ? 'notification error show' : 'notification show';
+
+        setTimeout(() => {
+            notification.className = 'notification';
+        }, 3000);
+    }
+
+    function updateRatingDisplay(rating) {
+        ratingStars.forEach((star, index) => {
+            if (index < rating) {
+                star.classList.add('active');
+            } else {
+                star.classList.remove('active');
+            }
+        });
+    }
+
+    function updateBranchRating(rating) {
+        const ratingValue = document.querySelector('.rating-value');
+        const stars = document.querySelector('.stars');
+
+        rating = parseFloat(rating) || 0;
+        ratingValue.textContent = rating.toFixed(1);
+
+        // Update stars display
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating - fullStars >= 0.5;
+
+        let starsHtml = '';
+        for (let i = 0; i < 5; i++) {
+            if (i < fullStars) {
+                starsHtml += '★';
+            } else if (i === fullStars && hasHalfStar) {
+                starsHtml += '★';
+            } else {
+                starsHtml += '☆';
+            }
+        }
+        stars.innerHTML = starsHtml;
+    }
+
+    function populateSchemeDropdowns() {
+        // Clear existing options except the first one
+        schemeFilter.innerHTML = '<option value="">All Reviews</option>';
+        schemeSelect.innerHTML = '<option value="">None</option>';
+
+        // Add scheme options
+        state.schemes.forEach(scheme => {
+            const filterOption = document.createElement('option');
+            filterOption.value = scheme.id;
+            filterOption.textContent = `${scheme.name} (${scheme.interestRate}%)`;
+            schemeFilter.appendChild(filterOption);
+
+            const selectOption = document.createElement('option');
+            selectOption.value = scheme.id;
+            selectOption.textContent = `${scheme.name} (${scheme.interestRate}%)`;
+            schemeSelect.appendChild(selectOption);
+        });
+    }
+
+    function getSchemeNameById(id) {
+        if (!id) return null;
+        const scheme = state.schemes.find(s => s.id === parseInt(id));
+        if (!scheme) return 'Unknown Scheme';
+        return `${scheme.name} (${scheme.interestRate}%)`;
+    }
+
+    function renderReviews(reviews) {
+        if (!reviews || reviews.length === 0) {
+            reviewsList.innerHTML = '<div class="loading">No reviews found for this branch.</div>';
+            return;
+        }
+
+        reviewsList.innerHTML = '';
+
+        reviews.forEach(review => {
+            const reviewElement = document.createElement('div');
+            reviewElement.className = 'review-item';
+
+            const schemeName = review.scheme ? getSchemeNameById(review.scheme) : null;
+
+            reviewElement.innerHTML = `
+                <div class="review-header">
+                    <div class="review-author">${review.customer === state.currentCustomer.id ? 'Your Review' : 'Review'}</div>
+                    <div class="review-rating">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
+                </div>
+                <div class="review-content">${review.feedback || 'No feedback provided.'}</div>
+                ${schemeName ? `<div class="review-scheme">Scheme: ${schemeName}</div>` : ''}
+                ${review.customer === state.currentCustomer.id ? `
+                <div class="review-actions">
+                    <button class="edit" data-customer="${review.customer}" data-scheme="${review.scheme || ''}">Edit</button>
+                    <button class="delete" data-customer="${review.customer}" data-scheme="${review.scheme || ''}">Delete</button>
+                </div>
+                ` : ''}
+            `;
+
+            reviewsList.appendChild(reviewElement);
+        });
+
+        // Add event listeners to edit and delete buttons
+        document.querySelectorAll('.review-actions .edit').forEach(btn => {
+            btn.addEventListener('click', editReview);
+        });
+
+        document.querySelectorAll('.review-actions .delete').forEach(btn => {
+            btn.addEventListener('click', deleteReview);
+        });
+    }
+
+    function clearReviewForm() {
+        schemeSelect.value = '';
+        feedbackInput.value = '';
+        state.selectedRating = 0;
+        updateRatingDisplay(0);
+        state.editMode = false;
+        state.currentReview = null;
+        submitReviewBtn.textContent = 'Submit Review';
+    }
+
+    function clearSignupForm() {
+        signupNameInput.value = '';
+        signupAgeInput.value = '';
+        signupGenderInput.value = '';
+        signupEmailInput.value = '';
+        signupIncomeInput.value = '';
+        signupCreditScoreInput.value = '';
+        signupPhoneInput.value = '';
+        signupAddressInput.value = '';
+    }
+
+    // Extracts bank code from IFSC code (first 4 characters)
+    function getBankCodeFromIFSC(ifscCode) {
+        if (!ifscCode || ifscCode.length < 4) return null;
+        return ifscCode.substring(0, 4);
+    }
+
+    // Event Handlers
+    async function login() {
+        const customerId = parseInt(customerIdInput.value);
+
+        if (!customerId) {
+            showNotification('Please enter a customer ID', true);
+            return;
+        }
+
+        const customer = await API.getCustomer(customerId);
+        if (customer) {
+            state.currentCustomer = customer;
+            showNotification(`Welcome, ${customer.name}!`);
+
+            // Hide auth section, show branch review section
+            authSection.classList.add('hidden');
+            branchReviewSection.classList.remove('hidden');
+        }
+    }
+
+    async function signup() {
+        const customer = {
+            name: signupNameInput.value.trim(),
+            age: parseInt(signupAgeInput.value),
+            gender: signupGenderInput.value,
+            email: signupEmailInput.value.trim(),
+            income: parseFloat(signupIncomeInput.value),
+            credit_score: parseInt(signupCreditScoreInput.value),
+            phone: signupPhoneInput.value.trim(),
+            address: signupAddressInput.value.trim()
+        };
+
+        // Simple validation
+        if (!customer.name || !customer.email || !customer.phone) {
+            showNotification('Please fill in all required fields', true);
+            return;
+        }
+
+        const newCustomer = await API.createCustomer(customer);
+        if (newCustomer) {
+            state.currentCustomer = newCustomer;
+            showNotification(`Account created successfully! Welcome, ${newCustomer.name}`);
+
+            // Hide auth section, show branch review section
+            authSection.classList.add('hidden');
+            branchReviewSection.classList.remove('hidden');
+
+            // Clear the signup form
+            clearSignupForm();
+
+            // Switch back to login tab (for next time)
+            authTabs[0].click();
+        }
+    }
+
+    async function loadBranch() {
+        const ifscCode = ifscInput.value.trim();
+
+        if (!ifscCode) {
+            showNotification('Please enter an IFSC code', true);
+            return;
+        }
+
+        reviewsList.innerHTML = '<div class="loading">Loading reviews...</div>';
+
+        try {
+            // Set current branch
+            state.currentBranch = ifscCode;
+            branchIfsc.textContent = ifscCode;
+
+            // Show branch info section
+            branchInfo.style.display = 'block';
+
+            // Extract bank code from IFSC and load schemes for that bank
+            const bankCode = getBankCodeFromIFSC(ifscCode);
+            if (bankCode) {
+                state.schemes = await API.getSchemesByBank(bankCode);
+                populateSchemeDropdowns();
+            }
+
+            // Fetch average rating
+            const avgRating = await API.getAverageRating(ifscCode);
+            updateBranchRating(avgRating);
+
+            // Fetch and render reviews
+            const reviews = await API.getReviews(ifscCode);
+            renderReviews(reviews);
+
+        } catch (error) {
+            console.error("Error loading branch:", error);
+            showNotification(`Error: ${error.message}`, true);
+        }
+    }
+
+    function switchAuthTab(event) {
+        const tabName = event.target.getAttribute('data-tab');
+
+        // Update active tab
+        authTabs.forEach(tab => tab.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Show active content
+        authContents.forEach(content => content.classList.remove('active'));
+        document.getElementById(`${tabName}Tab`).classList.add('active');
+    }
+
+    function switchReviewTab(event) {
+        const tabName = event.target.getAttribute('data-tab');
+
+        // Update active tab
+        tabs.forEach(tab => tab.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Show active content
+        tabContents.forEach(content => content.classList.remove('active'));
+        document.getElementById(`${tabName}Tab`).classList.add('active');
+    }
+
+    function selectRating(event) {
+        const rating = parseInt(event.target.getAttribute('data-rating'));
+        state.selectedRating = rating;
+        updateRatingDisplay(rating);
+    }
+
+    async function filterByScheme() {
+        const schemeId = schemeFilter.value;
+
+        if (!state.currentBranch) return;
+
+        reviewsList.innerHTML = '<div class="loading">Loading reviews...</div>';
+
+        let reviews;
+        if (schemeId) {
+            reviews = await API.getSchemeReviews(schemeId);
+        } else {
+            reviews = await API.getReviews(state.currentBranch);
+        }
+
+        renderReviews(reviews);
+    }
+
+    async function submitReview() {
+        if (!state.currentCustomer) {
+            showNotification('Please login first', true);
+            return;
+        }
+
+        const schemeId = schemeSelect.value ? parseInt(schemeSelect.value) : null;
+        const rating = state.selectedRating;
+        const feedback = feedbackInput.value.trim();
+
+        if (!rating) {
+            showNotification('Please select a rating', true);
+            return;
+        }
+
+        const review = {
+            customer: state.currentCustomer.id,
+            rating: rating,
+            feedback: feedback
+        };
+
+        if (schemeId) {
+            review.scheme = schemeId;
+        }
+
+        let success;
+        if (state.editMode) {
+            success = await API.updateReview(review);
+        } else {
+            success = await API.createReview(review);
+        }
+
+        if (success) {
+            // Clear the form
+            clearReviewForm();
+
+            // Refresh reviews list
+            const reviews = await API.getReviews(state.currentBranch);
+            renderReviews(reviews);
+
+            // Update average rating
+            const avgRating = await API.getAverageRating(state.currentBranch);
+            updateBranchRating(avgRating);
+
+            // Switch to reviews tab
+            tabs[0].click();
+        }
+    }
+
+    async function editReview(event) {
+        const customerId = parseInt(event.target.getAttribute('data-customer'));
+        const schemeId = event.target.getAttribute('data-scheme');
+
+        // Only allow editing own reviews
+        if (customerId !== state.currentCustomer.id) {
+            showNotification('You can only edit your own reviews', true);
+            return;
+        }
+
+        // Find the review in the DOM
+        const reviewItem = event.target.closest('.review-item');
+        const rating = reviewItem.querySelector('.review-rating').textContent.replace(/[^★]/g, '').length;
+        const feedback = reviewItem.querySelector('.review-content').textContent;
+
+        // Switch to add review tab
+        tabs[1].click();
+
+        // Fill the form
+        schemeSelect.value = schemeId || '';
+        state.selectedRating = rating;
+        updateRatingDisplay(rating);
+        feedbackInput.value = feedback === 'No feedback provided.' ? '' : feedback;
+
+        // Set edit mode
+        state.editMode = true;
+        submitReviewBtn.textContent = 'Update Review';
+
+        // Store current review
+        state.currentReview = {
+            customer: customerId,
+            scheme: schemeId ? parseInt(schemeId) : null,
+            rating: rating,
+            feedback: feedback === 'No feedback provided.' ? '' : feedback
+        };
+    }
+
+    async function deleteReview(event) {
+        if (!confirm('Are you sure you want to delete this review?')) return;
+
+        const customerId = parseInt(event.target.getAttribute('data-customer'));
+        const schemeId = event.target.getAttribute('data-scheme');
+
+        // Only allow deleting own reviews
+        if (customerId !== state.currentCustomer.id) {
+            showNotification('You can only delete your own reviews', true);
+            return;
+        }
+
+        const success = await API.deleteReview(
+            customerId,
+            schemeId ? parseInt(schemeId) : null
+        );
+
+        if (success) {
+            // Refresh reviews list
+            const reviews = await API.getReviews(state.currentBranch);
+            renderReviews(reviews);
+
+            // Update average rating
+            const avgRating = await API.getAverageRating(state.currentBranch);
+            updateBranchRating(avgRating);
+        }
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', async () => {
+    // Set up auth event listeners
+    authTabs.forEach(tab => {
+        tab.addEventListener('click', switchAuthTab);
+    });
+
+    loginBtn.addEventListener('click', login);
+    signupBtn.addEventListener('click', signup);
+    resetSignupBtn.addEventListener('click', clearSignupForm);
+
+    // Set up branch review event listeners
+    loadBranchBtn.addEventListener('click', loadBranch);
+    ifscInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') loadBranch();
+    });
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', switchReviewTab);
+    });
+
+    ratingStars.forEach(star => {
+        star.addEventListener('click', selectRating);
+    });
+
+    schemeFilter.addEventListener('change', filterByScheme);
+    submitReviewBtn.addEventListener('click', submitReview);
+    resetReviewFormBtn.addEventListener('click', clearReviewForm);
+
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn.addEventListener('click', () => {
+        state.currentCustomer = null;
+        state.currentBranch = null;
+        state.editMode = false;
+        state.selectedRating = 0;
+        state.schemes = [];
+        state.currentReview = null;
+
+        customerIdInput.value = '';
+        clearSignupForm();
+        clearReviewForm();
+
+        authSection.classList.remove('hidden');
+        branchReviewSection.classList.add('hidden');
+        branchInfo.style.display = 'none';
+
+        authTabs[0].click();
+        tabs[0].click();
+
+        showNotification("Logged out successfully!");
+    });
+});
+
+    
+
+    // Then modify the loadBranch function to handle empty IFSC code
+    async function loadBranch() {
+        const ifscCode = ifscInput.value.trim();
+
+        // If no IFSC code, show all customer reviews
+        if (!ifscCode) {
+            reviewsList.innerHTML = '<div class="loading">Loading your reviews across all branches...</div>';
+
+            // Show branch info section
+            branchInfo.style.display = 'block';
+            branchIfsc.textContent = 'All Your Reviews';
+
+            // Disable Add Review tab when no specific branch is selected
+            document.querySelector('.tab[data-tab="addReview"]').classList.add('disabled');
+            document.querySelector('.tab[data-tab="addReview"]').style.opacity = '0.5';
+            document.querySelector('.tab[data-tab="addReview"]').style.pointerEvents = 'none';
+
+            // Make sure Reviews tab is active
+            document.querySelector('.tab[data-tab="reviews"]').classList.add('active');
+            document.querySelector('.tab[data-tab="addReview"]').classList.remove('active');
+            document.getElementById('reviewsTab').classList.add('active');
+            document.getElementById('addReviewTab').classList.remove('active');
+
+            try {
+                // Call new API endpoint to get all reviews by this customer
+                const allCustomerReviews = await API.getAllCustomerReviews(state.currentCustomer.id);
+
+                if (!allCustomerReviews || allCustomerReviews.length === 0) {
+                    reviewsList.innerHTML = '<div class="loading">You haven\'t submitted any reviews yet.</div>';
+                    return;
+                }
+
+                // Render customer reviews with branch information
+                reviewsList.innerHTML = '';
+
+                allCustomerReviews.forEach(review => {
+                    const reviewElement = document.createElement('div');
+                    reviewElement.className = 'review-item';
+
+                    const schemeName = review.scheme ? getSchemeNameById(review.scheme) : null;
+
+                    reviewElement.innerHTML = `
+                        <div class="review-header">
+                            <div class="review-author">Branch: ${review.branch || 'Unknown'}</div>
+                            <div class="review-rating">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
+                        </div>
+                        <div class="review-content">${review.feedback || 'No feedback provided.'}</div>
+                        ${schemeName ? `<div class="review-scheme">Scheme: ${schemeName}</div>` : ''}
+                        <div class="review-actions">
+                            <button class="view-branch" data-ifsc="${review.branch}">View Branch</button>
+                        </div>
+                    `;
+
+                    reviewsList.appendChild(reviewElement);
+                });
+
+                // Add event listeners to view branch buttons
+                document.querySelectorAll('.review-actions .view-branch').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const branchIfsc = e.target.getAttribute('data-ifsc');
+                        ifscInput.value = branchIfsc;
+                        loadBranch(); // Load the specific branch
+                    });
+                });
+
+            } catch (error) {
+                console.error("Error loading customer reviews:", error);
+                showNotification(`Error: ${error.message}`, true);
+            }
+
+            return;
+        }
+
+        // Re-enable Add Review tab when a specific branch is selected
+        document.querySelector('.tab[data-tab="addReview"]').classList.remove('disabled');
+        document.querySelector('.tab[data-tab="addReview"]').style.opacity = '1';
+        document.querySelector('.tab[data-tab="addReview"]').style.pointerEvents = 'auto';
+
+        // Original code for when IFSC is provided
+        reviewsList.innerHTML = '<div class="loading">Loading reviews...</div>';
+
+        try {
+            // Set current branch
+            state.currentBranch = ifscCode;
+            branchIfsc.textContent = ifscCode;
+
+            // Show branch info section
+            branchInfo.style.display = 'block';
+
+            // Extract bank code from IFSC and load schemes for that bank
+            const bankCode = getBankCodeFromIFSC(ifscCode);
+            if (bankCode) {
+                state.schemes = await API.getSchemesByBank(bankCode);
+                populateSchemeDropdowns();
+            }
+
+            // Fetch average rating
+            const avgRating = await API.getAverageRating(ifscCode);
+            updateBranchRating(avgRating);
+
+            // Fetch and render reviews
+            const reviews = await API.getReviews(ifscCode);
+            renderReviews(reviews);
+
+        } catch (error) {
+            console.error("Error loading branch:", error);
+            showNotification(`Error: ${error.message}`, true);
+        }
+    }
+</script>
+</body>
+</html>

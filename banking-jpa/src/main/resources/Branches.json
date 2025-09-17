@@ -1,0 +1,302 @@
+[
+  {
+    "ifscCode" : "000901",
+    "bank": "SBIN",
+    "branchName": "SBI Proddatur",
+    "address": "Proddatur Main BR, Gandhi Road, Kadapa - 516360",
+    "city": "Proddatur",
+    "district": "Cuddapah",
+    "state": "Andhra Pradesh",
+    "phone": 8564247525
+  },
+  {
+    "ifscCode" : "011123",
+    "bank": "SBIN",
+    "branchName": "SBI Pulivendula",
+    "address": "Pulivendula Town, Pulivendula, Kadapa Road - 516390",
+    "city": "Pulivendula",
+    "district": "Cuddapah",
+    "state": "Andhra Pradesh",
+    "phone": 8568226323
+  },
+  {
+    "ifscCode" : "064194",
+    "bank": "SBIN",
+    "branchName": "SBI RACPC AMALAPURAM",
+    "address": "D NO 1 134 1,1ST FLOOR,PERURUPETA,Y JUNCTION,AMALAPURAM,AMARAVATHI,533201",
+    "city": "Amaravati",
+    "district": "Amaravati",
+    "state": "Andhra Pradesh",
+    "phone": 7997131719
+  },
+  {
+    "ifscCode" : "001586",
+    "bank": "SBIN",
+    "branchName": "SBI ADB SRIKAKULAM",
+    "address": "STATE BANK OF INDIA,ADB SRIKAKULAM,SRIKAKULAM,532001",
+    "city": "Srikakulam",
+    "district": "Srikakulam",
+    "state": "Andhra Pradesh",
+    "phone": 8942222698
+  },
+  {
+    "ifscCode" : "021457",
+    "bank": "SBIN",
+    "branchName": "A P E P D C L BRANCH",
+    "address": "APEPDCL CORPORATE OF,TPT COLONY SEETHAMADHARA,VISAKHAPATNAM,",
+    "city": "Visakapatanam",
+    "district": "Visakapatanam",
+    "state": "Andhra Pradesh",
+    "phone": 8912511451
+  },
+  {
+    "ifscCode" : "002193",
+    "bank": "UTIB",
+    "branchName": "Cannaught Place branch",
+    "address": "Groud Floor and Mezzanine, 10/90,,P block,, Delhi, 110001",
+    "city": "New Delhi",
+    "district": "Delhi",
+    "state": "Delhi",
+    "phone": 2224252525
+  },
+  {
+    "ifscCode" : "005536",
+    "bank": "UTIB",
+    "branchName": "Hebbal Road branch",
+    "address": "Sri Rajarajeshwari Arcade, Veeranna Playa, Nagawara, Opp Lumbini Garden, Bangalore 45",
+    "city": "Banglore",
+    "district": "Banglore",
+    "state": "Karnataka",
+    "phone": 8928444600
+  },
+  {
+    "ifscCode" : "004581",
+    "bank": "UTIB",
+    "branchName": "Nandambakkam branch",
+    "address": "5 12 V Mount Poonamallee Road Nandambakkam Chennai",
+    "city": "Chennai",
+    "district": "Chennai",
+    "state": "Tamil nadu",
+    "phone": 2224252530
+  },
+  {
+    "ifscCode" : "002013",
+    "bank": "UTIB",
+    "branchName": "Ramrajatala",
+    "address": "31/7 Ramcharan Seth Road, Ramrajatala, Ps:shibpur, Howrah 711104",
+    "city": "Howrah",
+    "district": "Haora",
+    "state": "West Bengal",
+    "phone": 2224252540
+  },
+  {
+    "ifscCode" : "000524",
+    "bank": "UTIB",
+    "branchName": "Proddatur A P",
+    "address": "D No 22/473, B S Complex, Sundaracharlu Street, Proddatur 516 360",
+    "city": "Proddatur",
+    "district": "Cuddapah",
+    "state": "Andhra Pradesh",
+    "phone": 2224252590
+  },
+  {
+    "ifscCode" : "000391",
+    "bank": "HDFC",
+    "branchName": "Adarsh Nagar Delhi branch",
+    "address": "A-4, Panchwati, Adarsh Nagar, Delhi 110033",
+    "city": "New Delhi",
+    "district": "New Delhi",
+    "state": "Delhi",
+    "phone": 1800224060
+  },
+  {
+    "ifscCode" : "005242",
+    "bank": "HDFC",
+    "branchName": "Kanjikuzhy branch",
+    "address": "Ground Floor Loyal Building Kanjikuzhy Kottayam Puthuppally Road Kottayam Kerala 686004",
+    "city": "Kottayam",
+    "district": "Kottayam",
+    "state": "Kerala",
+    "phone": 8602676161
+  },
+  {
+    "ifscCode" : "006219",
+    "bank": "HDFC",
+    "branchName": "Aalo branch",
+    "address": "Grd Floor Siyom Colony Near Petrol Pump Aalo Aalo Arunachal Pradesh 791001",
+    "city": "Aalo",
+    "district": "West Siang",
+    "state": "Arunachal Pradesh",
+    "phone": 8602676161
+  },
+  {
+    "ifscCode" : "000076",
+    "bank": "HDFC",
+    "branchName": "MG road branch",
+    "address": "N0: 9, MG road,Bengaluru",
+    "city": "Banglore",
+    "district": "Banglore",
+    "state": "Karnataka",
+    "phone": 8602676161
+  },
+  {
+    "ifscCode" : "000544",
+    "bank": "HDFC",
+    "branchName": "Tardeo wadia street",
+    "address": "HDFC BANK LTD VENUS APARTMENT, GROUND FLOOR WADIA STREET, TARDEO MUMBAI",
+    "city": "Mumbai",
+    "district": "Mumbai",
+    "state": "Maharastra",
+    "phone": 9890603333
+  },
+  {
+    "ifscCode" : "000360",
+    "bank": "ICIC",
+    "branchName": "Electronic city branch",
+    "address": "Survey No 7(P), phase II, Electronic city, Banglore, 560100",
+    "city": "Banglore",
+    "district": "Banglore Urban",
+    "state": "Karnataka",
+    "phone": 2267574314
+  },
+  {
+    "ifscCode" : "000551",
+    "bank": "ICIC",
+    "branchName": "ITPL branch",
+    "address": "G-02, Discoverer Block, Itpl, Tech Park Mall, Whitefield Road, Bangalore 560066",
+    "city": "Banglore",
+    "district": "Banglore Urban",
+    "state": "Karnataka",
+    "phone": 8601207777
+  },
+  {
+    "ifscCode" : "000078",
+    "bank": "ICIC",
+    "branchName": "Maheswaram branch",
+    "address": "No. 951, 11th Cross, 4th Main, Malleswaram, Bangalore, 560003",
+    "city": "Banglore",
+    "district": "Banglore Urban",
+    "state": "Karnataka",
+    "phone": 2267574314
+  },
+  {
+    "ifscCode" : "000298",
+    "bank": "ICIC",
+    "branchName": "HRBR layout branch",
+    "address": "5AC-113, 5BC-112, Roseline Landmark, 5th A Cross, HRBR, 3rd Block, Kalyan Nagar, Bangalore - 560043, Karnataka.",
+    "city": "Banglore",
+    "district": "Banglore Urban",
+    "state": "Karnataka",
+    "phone": 2267574314
+  },
+  {
+    "ifscCode" : "000546",
+    "bank": "ICIC",
+    "branchName": "Mahalaxmi branch",
+    "address": "GROUND FLOOR, ZENITH HOUSE, KESHAVRAO KHADYE MARG, MAHALAXMI, MUMBAI, 400034",
+    "city": "Mumbai",
+    "district": "Greater Mumbai",
+    "state": "Maharastra",
+    "phone": 8102667777
+  },
+  {
+    "ifscCode" : "VJKORA",
+    "bank": "BARB",
+    "branchName": "Koramangala branch",
+    "address": "No 44, Sai Krupa, 17th Main Road, 6th Block, Koramangala, Bangalore, 560095",
+    "city": "Banglore",
+    "district": "Banglore Urban",
+    "state": "Karnataka",
+    "phone": 8025506866
+  },
+  {
+    "ifscCode" : "ALIDEL",
+    "bank": "BARB",
+    "branchName": "Alipur branch",
+    "address": "75/138, Nehru Enclave, Alipur, Delhi - 110036",
+    "city": "Delhi",
+    "district": "North Delhi",
+    "state": "Delhi",
+    "phone": 7966296009
+  },
+  {
+    "ifscCode" : "AAMBUR",
+    "bank": "BARB",
+    "branchName": "Ambur branch",
+    "address": "44 15A Bypass Road, Ambur, Chennai, Tamil Nadu 635802",
+    "city": "Ambur",
+    "district": "Tirupattur",
+    "state": "Tamil nadu",
+    "phone": 8002584455
+  },
+  {
+    "ifscCode" : "ABOHAR",
+    "bank": "BARB",
+    "branchName": "Abohar branch",
+    "address": "St. no. 9, Abohar Dist Ferozepur 152116",
+    "city": "Abohar",
+    "district": "Fazika",
+    "state": "Punjab",
+    "phone": 1364503150
+  },
+  {
+    "ifscCode" : "ADAYAR",
+    "bank": "BARB",
+    "branchName": "Adayar branch",
+    "address": "Anu Arcade No 1, 15th Cross Street, Sastri Nagar, Adyar, Chennai, Tamilnadu - 600 020",
+    "city": "Chennai",
+    "district": "Chennai",
+    "state": "Tamil nadu",
+    "phone": 7966296009
+  },
+  {
+    "ifscCode" : "000143",
+    "bank": "CNRB",
+    "branchName": "Cannaught branch",
+    "address": "F 19, Connaught Circus, New Delhi",
+    "city": "New Delhi",
+    "district": "New Delhi",
+    "state": "Delhi",
+    "phone": 1123456789
+  },
+  {
+    "ifscCode" : "000102",
+    "bank": "CNRB",
+    "branchName": "A R Street branch",
+    "address": "348/352, 1st & 2nd Floor, Zaveri Bldg, Abdul Rahman St, Mumbai - 400003",
+    "city": "Mumbai",
+    "district": "Mumbai",
+    "state": "Maharastra",
+    "phone": 1123456789
+  },
+  {
+    "ifscCode" : "000502",
+    "bank": "CNRB",
+    "branchName": "Bagaikot branch",
+    "address": "Cts No. 136/A/1b, Mahaveer Rd, A B Contractors Building, Bagalkot 587101, Karnataka",
+    "city": "Bagaikot",
+    "district": "Bagaikot",
+    "state": "Karnataka",
+    "phone": 8354234567
+  },
+  {
+    "ifscCode" : "002796",
+    "bank": "CNRB",
+    "branchName": "Mahalingapur branch",
+    "address": "Opp Mahalaxmi Talkies, A P M C Road, Mahalingapur, Dist: Bagalkot, Karnataka - 587312",
+    "city": "Mahalingapur",
+    "district": "Bagaikot",
+    "state": "Karnataka",
+    "phone": 8354234567
+  },
+  {
+    "ifscCode" : "000100",
+    "bank": "CNRB",
+    "branchName": "Shalimar Road branch",
+    "address": "Karan Bhavan, Shalimar Road, Jammu 180 001",
+    "city": "Jammu",
+    "district": "Jammu",
+    "state": "Jammu and Kashmir",
+    "phone": 1912345678
+  }
+]

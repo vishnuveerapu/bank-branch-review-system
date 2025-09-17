@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Vishnu",
+    "age" : 21,
+    "gender": "Male",
+    "email": "vishnu@gmail.com",
+    "income": 100000,
+    "credit_score": 700,
+    "phone": 1234567890,
+    "address": "1/1/151 pulivendula, kadapa, 516390"
+  },
+  {
+    "name": "Example",
+    "age" : 25,
+    "gender": "Female",
+    "email": "example@gmail.com",
+    "income": 5000000,
+    "credit_score": 600,
+    "phone": 3204567880,
+    "address": "143(B) 1st cross, 2nd main, 3rd stage, indiranagar, bangalore, 560038"
+  }
+]
